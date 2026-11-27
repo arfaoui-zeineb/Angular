@@ -1,0 +1,16 @@
+<h2 class="mt-5 mb-3">Organisateurs ({{organizers.length}})</h2>
+
+<div class="row">
+  @for (organizer of organizers; track organizer.id) {
+    <div class="col-md-3 mb-3">
+      <div class="card text-center h-100">
+        <img [src]="organizer.picture" [alt]="organizer.name" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">{{organizer.name}}</h5>
+          <a [href]="'mailto:' + organizer.email">{{organizer.email}}</a>
+          <p class="card-text mt-2">{{organizer.university}}</p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

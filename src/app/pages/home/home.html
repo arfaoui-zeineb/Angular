@@ -1,84 +1,62 @@
-<!-- ===== HERO ===== -->
-<section class="hero text-light py-5">
-  <div class="container text-center py-4">
-    <h1 class="display-5 fw-bold mb-3">Les conférences à ne pas manquer</h1>
-    <p class="lead opacity-75 mb-4">
-      Découvrez les prochains événements tech, data et innovation en Tunisie et réservez votre place.
-    </p>
+<div class="container mt-4">
+  <!--1: DB-Interpolation-->
+  <h1>{{title}}</h1>
 
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-8 col-lg-6">
-        <div class="input-group input-group-lg shadow">
-          <input type="search" class="form-control" placeholder="Rechercher une conférence, une ville..." aria-label="Rechercher">
-          <button class="btn btn-primary" type="button">Rechercher</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <form>
+    <input type="text" name="title" class="form-control mb-3"
+           placeholder="search by title" [(ngModel)]="searchTitle">
+  </form>
 
-<!-- ===== LISTE DES CONFÉRENCES ===== -->
-<main id="conferences" class="container py-5">
-
-  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-    <div>
-      <h2 class="h3 fw-bold mb-1">Prochaines conférences</h2>
-      <p class="text-body-secondary mb-0">{{ conferences.length }} conférences programmées</p>
-    </div>
-    <select class="form-select w-auto" aria-label="Trier les conférences">
-      <option selected>Trier par date</option>
-      <option>Trier par places disponibles</option>
-      <option>Trier par titre</option>
-    </select>
-  </div>
-
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    @for (conf of conferences; track conf.title) {
-      <div class="col">
-        <article class="card conf-card h-100 border-0 shadow-sm overflow-hidden">
-          <div class="position-relative">
-            <img [src]="conf.picture" class="card-img-top conf-img" [class.conf-img-full]="conf.available_Places === 0" [alt]="conf.title">
-            <span class="position-absolute top-0 end-0 m-3 bg-white text-dark rounded-pill shadow-sm px-3 py-1 small fw-semibold">
-              <time [attr.datetime]="conf.date">{{ conf.date | date: 'd MMM y' }}</time>
-            </span>
-          </div>
-
-          <div class="card-body d-flex flex-column">
-            @if (conf.available_Places === 0) {
-              <span class="badge text-bg-danger align-self-start mb-2">Complet</span>
-            } @else if (conf.available_Places <= 20) {
-              <span class="badge text-bg-warning align-self-start mb-2">Plus que {{ conf.available_Places }} places</span>
-            } @else {
-              <span class="badge text-bg-success align-self-start mb-2">{{ conf.available_Places }} places disponibles</span>
-            }
-
-            <h3 class="h5 card-title fw-bold">{{ conf.title }}</h3>
-            <ul class="list-unstyled text-body-secondary small mb-3">
-              <li>📍 {{ conf.adress }}</li>
-              <li>📅 {{ conf.date | date: 'fullDate' }}</li>
-            </ul>
-            <p class="card-text text-body-secondary">{{ conf.description }}</p>
-
-            @if (conf.available_Places === 0) {
-              <button class="btn btn-secondary mt-auto" disabled>Complet</button>
-            } @else {
-              <a href="#" class="btn btn-primary mt-auto">Réserver ma place</a>
-            }
-          </div>
-        </article>
-      </div>
+  <table class="table table-striped align-middle">
+    <thead>
+    <tr>
+      <th>id</th>
+      <th>picture</th>
+      <th>title</th>
+      <th>date</th>
+      <th>address</th>
+      <th>Available places</th>
+      <th>Participate</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!--boucle For-->
+    @for (conference of listConferences; track conference.id) {
+      @if (conference.title == searchTitle || searchTitle == null || searchTitle == '') {
+        <tr>
+          <td>{{conference.id}}</td>
+          <td><img [src]="conference.picture" [alt]="conference.title" width="90" class="rounded"></td>
+          <td>
+            {{conference.title | uppercase}}
+            <br>
+            <small class="text-muted">
+              @if (conference.organizers.length > 0) {
+                Organisée par :
+              }
+              <!--for imbriqué : les organisateurs de la conference-->
+              @for (organizer of conference.organizers; track organizer.id) {
+                {{organizer.name}}@if (!$last) {,}
+              } @empty {
+                Aucun organisateur
+              }
+            </small>
+          </td>
+          <td>{{conference.date}}</td>
+          <td>{{conference.address}}</td>
+          <td>{{conference.nbr_Max - conference.nbr_Participation}}</td>
+          <td>
+            <!--2-Property Binding: [Property]="variable"-->
+            <button class="btn btn-sm btn-success"
+                    [hidden]="!(conference.nbr_Max - conference.nbr_Participation > 0)"
+                    (click)="participate(conference)">
+              participate
+            </button>
+          </td>
+        </tr>
+      }
     }
-  </div>
+    </tbody>
+  </table>
 
-  <!-- Pagination -->
-  <nav class="mt-5" aria-label="Pagination des conférences">
-    <ul class="pagination justify-content-center">
-      <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
-      <li class="page-item active"><a class="page-link" href="#">1</a></li>
-      <li class="page-item"><a class="page-link" href="#">2</a></li>
-      <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
-    </ul>
-  </nav>
-
-</main>
+  <app-organizer-list />
+</div>
