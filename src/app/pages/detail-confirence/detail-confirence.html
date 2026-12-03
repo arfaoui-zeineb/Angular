@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  @if (conference) {
+    <h1>{{ conference.title }}</h1>
+    <img [src]="conference.picture" [alt]="conference.title" class="img-fluid rounded mb-3">
+    <p>{{ conference.description }}</p>
+    <ul class="list-unstyled">
+      <li><strong>Adresse :</strong> {{ conference.address }}</li>
+      <li><strong>Date :</strong> {{ conference.date }}</li>
+      <li><strong>Participants :</strong> {{ conference.nbr_Participation }}/{{ conference.nbr_Max }}</li>
+      <li>
+        <strong>Organisateurs :</strong>
+        @for (organizer of conference.organizers; track organizer.id) {
+          {{ organizer.name }}@if (!$last) {,}
+        } @empty {
+          Aucun organisateur
+        }
+      </li>
+    </ul>
+  } @else {
+    <div class="alert alert-warning">Conférence introuvable.</div>
+  }
+  <a routerLink="/home" class="btn btn-secondary">← Retour</a>
+</div>

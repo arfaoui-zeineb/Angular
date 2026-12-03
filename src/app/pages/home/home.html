@@ -27,7 +27,7 @@
           <td>{{conference.id}}</td>
           <td><img [src]="conference.picture" [alt]="conference.title" width="90" class="rounded"></td>
           <td>
-            {{conference.title | uppercase}}
+            <a [routerLink]="['/conference', conference.id]">{{conference.title | uppercase}}</a>
             <br>
             <small class="text-muted">
               @if (conference.organizers.length > 0) {
